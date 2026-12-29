@@ -7,7 +7,6 @@ const modalDescription = document.querySelector("#modal-description");
 const modalLink = document.querySelector("#modal-link");
 const closeButton = document.querySelector(".close");
 
-const cursorGlow = document.querySelector(".cursor-glow");
 const sideRail = document.querySelector(".side-rail");
 const welcomeScreen = document.querySelector("#welcome-screen");
 const discordStatus = document.querySelector("#discord-status");
@@ -135,8 +134,6 @@ function playHoverTone() {
   const len = Math.floor(ctx.sampleRate * dur);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
   const d = buf.getChannelData(0);
-
-  // Bruit "bitcrushed" haché : valeur tenue, puis coupée au hasard (effet stutter)
   let i = 0;
   while (i < len) {
     const step = 8 + Math.floor(Math.random() * 60);
@@ -160,7 +157,6 @@ function playHoverTone() {
   gain.connect(ctx.destination);
   src.start(t);
 
-  // Petits "blips" carrés à hauteur aléatoire
   const osc = ctx.createOscillator();
   const og = ctx.createGain();
   osc.type = "square";
@@ -281,14 +277,6 @@ document.addEventListener("keydown", event => {
 });
 
 
-window.addEventListener("mousemove", event => {
-
-  cursorGlow.style.left = `${event.clientX}px`;
-  cursorGlow.style.top = `${event.clientY}px`;
-
-});
-
-
 const year = document.querySelector("#year");
 
 if (year) {
@@ -330,25 +318,6 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach(element => {
   observer.observe(element);
-});
-
-const mainSigil = document.querySelector(".sigil-main");
-
-window.addEventListener("mousemove", event => {
-
-  if (!mainSigil || window.innerWidth < 800) {
-    return;
-  }
-
-  const x =
-    (event.clientX / window.innerWidth - 0.5) * 20;
-
-  const y =
-    (event.clientY / window.innerHeight - 0.5) * 20;
-
-  mainSigil.style.marginLeft = `${x}px`;
-  mainSigil.style.marginTop = `${y}px`;
-
 });
 
 document.querySelectorAll(".project").forEach(project => {
@@ -398,8 +367,6 @@ document.querySelectorAll(".project-sigil").forEach(sigil => {
 
 });
 
-
-/* ---- Améliorations ---- */
 if (welcomeScreen) {
   welcomeScreen.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
